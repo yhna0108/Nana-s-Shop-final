@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="title">✿ Nana's Shop ✿</h1>
+
+<div class="form-container">
+    <h2>Register</h2>
+
+    <form id="registerForm">
+        <input type="text" id="name" placeholder="Nama"><br>
+        <input type="email" id="email" placeholder="Email"><br>
+        <input type="password" id="password" placeholder="Password"><br>
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<div class="outside-link">
+    <p>Sudah punya akun?</p>
+    <a href="login.html">Login</a>
+</div>
+
+<!-- NOTIF -->
+<div id="notif" class="notif"></div>
+
+<script>
+function showNotif(text){
+    const notif = document.getElementById("notif");
+    if(!notif) return;
+
+    notif.innerHTML = "🌸 " + text + " 💖";
+    notif.classList.add("show");
+
+    setTimeout(()=>{
+        notif.classList.remove("show");
+    }, 2000);
+}
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("http://localhost:8080/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        showNotif(data.message);
+
+        if (data.message === "Register berhasil") {
+            setTimeout(()=>{
+                window.location.href = "login.html";
+            }, 1500);
+        }
+    })
+    .catch(err => {
+        showNotif("Server error 😭");
+    });
+});
+</script>
+
+</body>
+</html>

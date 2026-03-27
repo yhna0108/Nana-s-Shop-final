@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nana's Shop ✿</title>
+    
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    /* BASE WARNA SOFT PINK */
+    background-color: #ffe6f0;
+
+    /* MOTIF LUCU (POLKADOT + SPARKLE) */
+    background-image:
+        radial-gradient(circle, #ffc0cb 2px, transparent 2px),
+        radial-gradient(circle, #ffb6c1 2px, transparent 2px),
+        radial-gradient(circle, #ffd6e0 1.5px, transparent 1.5px);
+
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px, 10px 10px;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(to right, #ff85a2, #ffb6c1);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* CATEGORY */
+.category {
+    margin: 30px 20px 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: white;
+    width: 200px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #ffd6e0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 105, 135, 0.4);
+}
+
+/* IMAGE (FIX RATIO) */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* PRICE */
+.price {
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* BUTTON */
+button {
+    background: #ff85a2;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff4d6d;
+}
+
+/* KERANJANG */
+.cart-box {
+    background: white;
+    margin: 30px;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+}
+
+/* LIST */
+#cart li {
+    list-style: none;
+    margin: 8px;
+    padding: 8px;
+    background: #ffe4ec;
+    border-radius: 10px;
+}
+
+/* BUTTON HAPUS */
+#cart button {
+    margin-left: 10px;
+    background: #ff4d6d;
+}
+/* NOTIF */
+.notif {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+
+    background: linear-gradient(90deg, #ff85a2, #ffc0cb);
+    color: white;
+
+    padding: 12px 18px;
+    border-radius: 20px;
+
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(255, 105, 135, 0.4);
+
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: 0.4s;
+    z-index: 9999;
+}
+
+.notif.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">✿ Nana's Shop ✿ 🛒</div>
+
+<!-- BUAH -->
+<div class="category">🍓 Buah-buahan</div>
+<div class="container">
+
+<div class="card">
+<img src="../images/strawberry.jpg">
+<h3>Strawberry</h3>
+<p class="price">Rp 10000</p>
+<button onclick="addToCart('Strawberry',10000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/cherry.jpg">
+<h3>Cherry</h3>
+<p class="price">Rp 15000</p>
+<button onclick="addToCart('Cherry',15000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/mangga.jpg">
+<h3>Mangga</h3>
+<p class="price">Rp 12000</p>
+<button onclick="addToCart('Mangga',12000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/rambutan.jpg">
+<h3>Rambutan</h3>
+<p class="price">Rp 8000</p>
+<button onclick="addToCart('Rambutan',8000)">Tambah ke Keranjang</button>
+</div>
+
+</div>
+
+<!-- PAKAIAN -->
+<div class="category">👗 Pakaian</div>
+<div class="container">
+
+<div class="card">
+<img src="../images/dress.jpg">
+<h3>Dress</h3>
+<p class="price">Rp 750000</p>
+<button onclick="addToCart('Dress',750000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/rok.jpg">
+<h3>Rok</h3>
+<p class="price">Rp 120000</p>
+<button onclick="addToCart('Rok',120000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/kemeja.jpg">
+<h3>Kemeja</h3>
+<p class="price">Rp 150000</p>
+<button onclick="addToCart('Kemeja',150000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/celana.jpg">
+<h3>Celana</h3>
+<p class="price">Rp 200000</p>
+<button onclick="addToCart('Celana',200000)">Tambah ke Keranjang</button>
+</div>
+
+</div>
+
+<!-- ELEKTRONIK -->
+<div class="category">💻 Elektronik</div>
+<div class="container">
+
+<div class="card">
+<img src="../images/laptop.jpg">
+<h3>Laptop</h3>
+<p class="price">Rp 8000000</p>
+<button onclick="addToCart('Laptop',8000000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/kulkas.jpg">
+<h3>Kulkas</h3>
+<p class="price">Rp 3000000</p>
+<button onclick="addToCart('Kulkas',3000000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/tv.jpg">
+<h3>TV</h3>
+<p class="price">Rp 3450000</p>
+<button onclick="addToCart('TV',3450000)">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="../images/catokan.jpg">
+<h3>Catokan</h3>
+<p class="price">Rp 300000</p>
+<button onclick="addToCart('Catokan',300000)">Tambah ke Keranjang</button>
+</div>
+
+</div>
+
+<!-- KERANJANG -->
+<div class="cart-box">
+<h2>🛒 Keranjang Belanja</h2>
+<ul id="cart"></ul>
+<h3>Total: Rp <span id="total">0</span></h3>
+<button onclick="clearCart()">Hapus Semua</button>
+</div>
+<div id="notif" class="notif"></div>
+
+<script>
+let cart = [];
+let total = 0;
+function showNotif(text){
+    const notif = document.getElementById("notif");
+
+    notif.innerHTML = "🌸 " + text + " 💖";
+    notif.classList.add("show");
+
+    setTimeout(()=>{
+        notif.classList.remove("show");
+    }, 2000);
+}
+
+function addToCart(nama, harga){
+    cart.push({nama,harga});
+    total += harga;
+    renderCart();
+
+    showNotif("✨ " + nama + " berhasil ditambahkan ke keranjang 💖");
+}
+
+function renderCart(){
+    let list = document.getElementById("cart");
+    let totalText = document.getElementById("total");
+
+    list.innerHTML = "";
+
+    cart.forEach((item,index)=>{
+        let li = document.createElement("li");
+        li.innerHTML = `${item.nama} - Rp ${item.harga} 
+        <button onclick="removeItem(${index})">❌</button>`;
+        list.appendChild(li);
+    });
+
+    totalText.innerText = total;
+}
+
+function removeItem(index){
+    total -= cart[index].harga;
+    cart.splice(index,1);
+    renderCart();
+}
+
+function clearCart(){
+    cart = [];
+    total = 0;
+    renderCart();
+}
+</script>
+
+</body>
+</html>

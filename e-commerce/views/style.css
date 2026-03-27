@@ -1,0 +1,226 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    background-color: #ffe6f0;
+
+    /* MOTIF LUCU (POLKADOT + SPARKLE) */
+    background-image:
+        radial-gradient(circle, #ffc0cb 2px, transparent 2px),
+        radial-gradient(circle, #ffb6c1 2px, transparent 2px),
+        radial-gradient(circle, #ffd6e0 1.5px, transparent 1.5px);
+
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px, 10px 10px;
+}
+   
+/* HEADER */
+.title {
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    color: white;
+    font-size: 28px;
+
+    background: linear-gradient(90deg, #ff85a2, #ffb6c1);
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    width: 200px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+    transition: 0.3s;
+}
+
+/* HOVER CARD */
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* GAMBAR */
+.card img {
+    width: 100%;
+    height: 200px; /* samain semua tinggi */
+    object-fit: cover; /* biar ke-crop rapi */
+    border-radius: 15px;
+}
+
+/* NAMA PRODUK */
+.card h4 {
+    margin: 10px 0 5px;
+}
+
+/* HARGA */
+.card p {
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 6px 10px;
+
+    background: #ff85a2;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HOVER BUTTON */
+button:hover {
+    background: #ff4d6d;
+}
+
+/* BOX KERANJANG */
+.cart-box {
+    background: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+}
+
+/* LIST KERANJANG */
+#cart li {
+    margin-bottom: 8px;
+}
+/* FORM CONTAINER */
+.form-container {
+    width: 300px;
+    margin: 80px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+    text-align: center;
+}
+
+/* INPUT */
+.form-container input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+
+    border-radius: 8px;
+    border: 1px solid #ffc0cb;
+}
+
+/* BUTTON FORM */
+.form-container button {
+    width: 95%;
+    padding: 10px;
+    margin-top: 10px;
+
+    background: #ff85a2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HOVER */
+.form-container button:hover {
+    background: #ff4d6d;
+}
+/* LINK BAWAH FORM */
+.form-link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.form-link a {
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+.card img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+.card img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    border-radius: 15px;
+}
+/* NOTIF */
+.notif {
+    position: fixed;
+    top: 80px; 
+    right: 30px;
+
+    background: #fff0f5; /* soft pink */
+    color: #ff4d6d;
+
+    padding: 12px 18px;
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border: 2px solid #ffc0cb;
+
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: 0.4s;
+    z-index: 9999;
+}
+
+.notif.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.outside-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.outside-link p {
+    margin: 5px;
+    color: #555;
+}
+
+.outside-link a {
+    display: inline-block;
+    margin-top: 5px;
+
+    background: #ff85a2;
+    color: white;
+    padding: 6px 15px;
+
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.outside-link a:hover {
+    background: #ff4d6d;
+}
+.form-container {
+    margin: 60px auto 20px; /* kasih jarak bawah lebih kecil */
+}
